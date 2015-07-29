@@ -1,1 +1,1 @@
-Welcome to the MMT wiki!
+Welcome to the MMT wiki which only contains partial documentation. The official documentation is at https://svn.kwarc.info/repos/MMT/doc/html/index.html
