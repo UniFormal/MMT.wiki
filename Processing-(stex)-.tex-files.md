@@ -18,12 +18,14 @@ build smglom/sets latexml union.de.tex
 
 If the relative file name `union.de.tex` (below `source`) is omitted (or `.` is given) then (currently) all files below `source` will be processed.
 
+Note that the identifier `smglom/sets' following the keyword `build` must correspond to the `id` entry of the file `META-INF/MANIFEST.MF`.
+
 A current alternative way to call MMT without `build.msl` file is to pass the lines separated by ` ; ` as a single command line argument in double quotes, i.e. without output:
 
 ```
 mmt.jar "extension info.kwarc.mmt.stex.LaTeXML ; archive add . ; build smglom/sets latexml union.de.tex"
 ```
 
-(Note the spaces around ` ; `!)
+Note the spaces around ` ; `!
 
 Further extensions are `info.kwarc.mmt.stex.PdfLatex` and `info.kwarc.mmt.stex.SmsGenerator` with corresponding build targets `pdflatex` and `sms` (instead of the above `latexml`).
