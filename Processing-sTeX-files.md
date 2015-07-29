@@ -29,3 +29,5 @@ mmt.jar "extension info.kwarc.mmt.stex.LaTeXML ; archive add . ; build smglom/se
 Note the spaces around ` ; `!
 
 Further extensions are `info.kwarc.mmt.stex.PdfLatex` and `info.kwarc.mmt.stex.SmsGenerator` with corresponding build targets `pdflatex` and `sms` (instead of the above `latexml`).
+
+Setting logging, extensions or environment variables (see [Customizing](Customizing-LaTeXML-processing)) can be done in a `startup.msl` file that needs to be in the same folder where your mmt.jar is (actually) located (not where a link to mmt.jar is given).  
