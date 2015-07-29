@@ -1,6 +1,6 @@
 MMT can process .tex file using https://github.com/KWARC/LaTeXML or pdflatex. (So MMT will replace or will be used within https://github.com/KWARC/localmh)
 
-`.tex` input file are expected to be below a `source` folder that is underneath a repository folder (i.e. `sets`) that is underneath a group folder (i.e. `smglom´). Let's assume that the directory containing group folders is called `MathHub` and its parent folder `localmh` (as it was the case for `lmh` from <https://github.com/KWARC/localmh>)
+`.tex` input file are expected to be below a `source` folder that is underneath a repository folder (i.e. `sets`) that is underneath a group folder (i.e. `smglom`). Let's assume that the directory containing group folders is called `MathHub` and its parent folder `localmh` (as it was the case for `lmh` from <https://github.com/KWARC/localmh>)
 
 An executable for MMT may be obtained by downloading https://github.com/KWARC/MMT/raw/gh-pages/deploy/mmt.jar
 
