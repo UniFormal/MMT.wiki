@@ -30,4 +30,8 @@ Note the spaces around ` ; `!
 
 Further extensions are `info.kwarc.mmt.stex.PdfLatex` and `info.kwarc.mmt.stex.SmsGenerator` with corresponding build targets `pdflatex` and `sms` (instead of the above `latexml`).
 
-Setting logging, extensions or environment variables (see [Customizing](Customizing-LaTeXML-processing)) can be done in a `startup.msl` file that needs to be in the same folder where your mmt.jar is (actually) located (not where a link to mmt.jar is given).  
+The `extension info.kwarc.mmt.stex.STeXImporter` with target `stex-omdoc` further processes the `.omdoc` files created by LaTeXML for MMT. The `extension info.kwarc.mmt.stex.LaTeXMLAndSTeX` with target `latexml-stex-omdoc` is merely a shortcut for `latexml` followed by `stex-omdoc`.
+
+Setting logging, extensions or environment variables (see [Customizing](Customizing-LaTeXML-processing)) can be done in a `startup.msl` file that needs to be in the same folder where your mmt.jar is (actually) located (not where a link to mmt.jar is given).
+
+MMT places the output files for `latexml` in a separate folder called `latexml`. `.sms` files remain in `source` whereas `.pdf` files will be placed in folder `export/pdflatex` (without any auxiliary files).
