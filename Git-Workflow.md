@@ -35,7 +35,33 @@ cd /tmp/MMT
 git remote add mine file://$HOME/MMT
 ```
 
-Use `git config -l` to see if you have proper `remote.mine` entries.
+Use `git config -l` to see if you have (proper) `remote.mine.url` and `remote.mine.fetch` entries.
 
+Assume that your local `mirror-svn` branch points to the same revision as the remote svn and the `master` branch of your git-svn-clone and that no one else commits to svn in the mean time. If you now make a couple of commits to your local `mirror-svn` branch it can be transferred to your git-svn-clone in /tmp/MMT by `git pull --ff-only mine mirror-svn` and further committed to the SVN repository by `git svn dcommit`. Each commit will become a svn revision.
 
- 
+To ensure that your commits are really on top of the current revision you can do a `git pull --rebase`, but this usually does not work if you have local (uncommitted) changes. Therefore you should use a script containing:
+
+```
+cd $HOME/MMT
+git checkout mirror-svn
+git stash
+git pull --rebase
+git stash pop
+```
+
+Let's name this script `mmtPullRebase.sh` and make a final script with:
+
+```
+mmtPullRebase.sh
+cd /tmp/MMT
+git svn fetch
+git svn rebase
+git fetch mine
+git pull --ff-only mine mirror-svn
+git svn dcommit
+mmtPullRebase.sh
+```
+
+Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local `svn-mirror` is updated from github that obtains your commits from SVN (and does not need to re-apply the identical local commits). Eventually your local `mirror-svn` branch should be up-to-date with the remote one on github.
+
+I'm not sure if this always works out as expected, but so far the above scripts worked for me. It may make sense to call `mmtPullRebase.sh` separately to resolve possible merge conflicts.
