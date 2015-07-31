@@ -45,7 +45,7 @@ To ensure that your commits are really on top of the current revision you can do
 cd $HOME/MMT
 git checkout mirror-svn
 git stash
-git pull --rebase
+git pull --rebase origin mirror-svn
 git stash pop
 ```
 
