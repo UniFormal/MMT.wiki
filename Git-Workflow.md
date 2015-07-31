@@ -42,26 +42,30 @@ Assume that your local `mirror-svn` branch points to the same revision as the re
 To ensure that your commits are really on top of the current revision you can do a `git pull --rebase`, but this usually does not work if you have local (uncommitted) changes. Therefore you should use a script containing:
 
 ```
+#!/bin/bash
+branch=${1:-mirror-svn}
 cd $HOME/MMT
-git checkout mirror-svn
+git checkout $branch
 git stash
 git pull --rebase origin mirror-svn
 git stash pop
 ```
 
-Let's name this script `mmtPullRebase.sh` and make a final script with:
+The default branch used will be `mirror-svn` but you can pass an optional branch name as first argument to the script. Let's name the above script `mmtPullRebase.sh` and make a final script with:
 
 ```
-mmtPullRebase.sh
-cd /tmp/MMT
+#!/bin/bash
+branch=${1:-mirror-svn}
+mmtPullRebase.sh "$@" # with all arguments passed
+cd /tmp/MMT # always in master branch
 git svn fetch
 git svn rebase
 git fetch mine
-git pull --ff-only mine mirror-svn
+git pull --ff-only mine $branch
 git svn dcommit
-mmtPullRebase.sh
+mmtPullRebase.sh "$@"
 ```
 
-Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local `svn-mirror` is updated from github that obtains your commits from SVN (and does not need to re-apply the identical local commits). Eventually your local `mirror-svn` branch should be up-to-date with the remote one on github.
+Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local branch is updated from github's `mirror-svn` that obtains your commits from SVN (and does not need to re-apply your identical local commits). Eventually your local branch should be up-to-date with the remote `mirror-svn` on github.
 
 I'm not sure if this always works out as expected, but so far the above scripts worked for me. It may make sense to call `mmtPullRebase.sh` separately to resolve possible merge conflicts.
