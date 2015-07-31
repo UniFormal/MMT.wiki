@@ -31,6 +31,8 @@ git svn rebase
 Let us assume your git-svn-clone (with a master branch) is located at `/tmp/MMT` and your local git-clone (with branch `mirror-svn`) at `$HOME/MMT`. To be able to move your git-commits into the git-svn-clone you need to add your local git repository as a remote to your git-svn-clone first:
 
 ```
+cd /tmp
+git svn clone https://svn.kwarc.info/repos/MMT   # if not done before
 cd /tmp/MMT
 git remote add mine file://$HOME/MMT
 ```
@@ -56,8 +58,8 @@ The default branch used will be `mirror-svn` but you can pass an optional branch
 ```
 #!/bin/bash
 branch=${1:-mirror-svn}
-mmtPullRebase.sh "$@" # with all arguments passed
-cd /tmp/MMT # always in master branch
+mmtPullRebase.sh "$@"   # with all arguments passed
+cd /tmp/MMT             # always in master branch
 git svn fetch
 git svn rebase
 git fetch mine
