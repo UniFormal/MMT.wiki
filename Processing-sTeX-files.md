@@ -20,6 +20,16 @@ If the relative file name `union.de.tex` (below `source`) is omitted (or `.` is 
 
 Note that the identifier `smglom/sets` following the keyword `build` must correspond to the `id` entry of the file `META-INF/MANIFEST.MF`.
 
+To only see minimal output you may use the following log lines:
+
+```
+log- user
+log- error
+log console
+log+ latexml-result 
+...
+```
+
 A current alternative way to call MMT without `build.msl` file is to pass the lines separated by ` ; ` as a single command line argument in double quotes, i.e. without output:
 
 ```
