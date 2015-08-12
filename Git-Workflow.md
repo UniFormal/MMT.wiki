@@ -4,9 +4,9 @@ This github repository is essentially a mirror of our SVN repository and you are
 
 The branch `mirror-svn` is automatically kept in-sync with our SVN repository via a post-commit hook. The number of commits in this branch is (supposed to be) the number of svn revisions. (If something goes wrong, it needs to be reset.)
 
-The branch `gh-pages` is also trigged by the same svn post-commit hook. Compared to `mirror-svn` `gh-pages` should (in most cases) have an additional commit with all the changes created by `(cd src; sbt deploy; sbt apidoc)`. Therefore our `gh-pages` provides up-to-date jars and API documentation.
+The branch `gh-pages` is also trigged by the same svn post-commit hook. Compared to `mirror-svn` `gh-pages` has additional commits created by `(cd src; sbt deploy; sbt apidoc)`. Therefore our `gh-pages` provides up-to-date jars and API documentation.
 
-Since compilation takes some time the branch `gh-pages` will be updated a couple of minutes later than `mirror-svn`. Furthermore, the branch `gh-pages` will always be completely rewritten by a forced push to replace out-dated jars and documentation with up-to-date versions. The branch `gh-pages` is supposed to be read-only for browsing. If compilation fails for a commit the branch `gh-pages` will not change until a next commit (to SVN) makes compilation succeed again.
+Since compilation takes some time the branch `gh-pages` will be updated a couple of minutes later than `mirror-svn`. The branch `gh-pages` is supposed to be read-only for browsing. If compilation fails for a commit the branch `gh-pages` will not change until a next commit (to SVN) makes compilation succeed again.
 
 The default branch `stable` merely limbs behind the branch `mirror-svn`. It provides the jars and documentation of the SVN repository that is considered to be stable. The sources in this branch should always be compilable. From time to time the `stable` branch can be advanced to `mirrors-svn` branch by:
 
@@ -70,4 +70,4 @@ mmtPullRebase.sh "$@"
 
 Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local branch is updated from github's `mirror-svn` that obtains your commits from SVN (and does not need to re-apply your identical local commits). Eventually your local branch should be up-to-date with the remote `mirror-svn` on github.
 
-I'm not sure if this always works out as expected, but so far the above scripts worked for me. It may make sense to call `mmtPullRebase.sh` separately to resolve possible merge conflicts.
+I'm not sure if this always works out as expected, but so far the above scripts worked for me. It may make sense to call `mmtPullRebase.sh` separately to resolve possible merge conflicts. Also `git stash clear` may be necessary sometimes.
