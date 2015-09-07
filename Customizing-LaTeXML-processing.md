@@ -10,6 +10,6 @@ The following environment variables can be set either in your shell or in your b
 When creating .pdf files the variable PDFLATEX may be used to set the pdflatex binary. By default `xelatex` from your PATH will be used.
 
 Also the variables STEXSTYDIR, TEXINPUTS, and PERL5LIB influence the processing.
-By default they are set to `/path/to/localmh/ext/sTeX/sty`, `.//:/path/to/localmh/sty:/path/to/localmh/ext/sTeX/sty//:`, and `/path/to/localmh/ext/perl5lib/lib/perl5:/path/to/localmh/ext/LaTeXML/blib/lib` respectively. Given variables are extended at the front by these defaults.
+By default they are set to `/path/to/localmh/ext/sTeX/sty`, `.//:/path/to/localmh/sty:/path/to/localmh/ext/sTeX/sty//:`, and `/path/to/localmh/ext/perl5lib/lib/perl5:/path/to/localmh/ext/LaTeXML/blib/lib` respectively. Given variables TEXINPUTS or PERL5LIB are extended at the front by these defaults. A user-defined STEXSTYDIR variable should denote a single directory and will be used as given.
 
 Note that the above absolute path `/path/to/localmh/` is just an example that may be different on your system. The folder `localmh` (that may even be called differently, too) will be computed from your input files.
