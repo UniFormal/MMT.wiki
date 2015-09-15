@@ -25,3 +25,6 @@ Also the variables STEXSTYDIR, TEXINPUTS, and PERL5LIB influence the processing.
 By default they are set to `/path/to/localmh/ext/sTeX/sty`, `.//:/path/to/localmh/sty:/path/to/localmh/ext/sTeX/sty//:`, and `/path/to/localmh/ext/perl5lib/lib/perl5:/path/to/localmh/ext/LaTeXML/blib/lib` respectively. Given variables TEXINPUTS or PERL5LIB are extended at the front by these defaults. A user-defined STEXSTYDIR variable should denote a single directory and will be used as given.
 
 Note that the above absolute path `/path/to/localmh/` is just an example that may be different on your system. The folder `localmh` (that may even be called differently, too) will be computed from your input files.
+
+It is possible to exclude files from builds by adding them into the file `META-INF/MANIFEST.MF` under the key `no-sms`, `no-omdoc`, or `no-pdf`. The string value following any of these keys and the colon is interpreted as a space delimited list of regular expression. All regular expressions are compared to the short input file name (without path) in turn. If any regular expression `matches` the input file is not build. A message `skipping ...` will be shown. Directories can not be excluded by this mechanism.
+
