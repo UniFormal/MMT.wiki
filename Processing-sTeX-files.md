@@ -16,6 +16,8 @@ This automatically loads the necessary extensions and archives and also switches
 
 Any target may be preceded by a modifier. Apart from `--force` also `--onChange`, `--onError` and `--clean` are supported. Omitting the modifier defaults to `--onChange`, i.e. files are only rebuild if they have changed on disk after an earlier build. (`--onError` rebuilds if the previous build failed with an error.)
 
+Options (starting with `--`) following the target are passed (unchecked) to the corresponding target implementation. The only supported option for `latexml` and `pdflatex` are currently `--piper-worker-output`.
+
 The following text only describes the more complicated way to call MMT (without compound targets) and can be skipped on first reading.
 
 Within a repository folder (like `smglom/sets` from https://gl.mathhub.info/smglom/sets) `mmt.jar` can be called with the two arguments `file` and `build.msl`, where build.msl is a file containing something like:
