@@ -1,23 +1,25 @@
 The MMT `rbuild` action allows to pass options to the target implementation. For the executable of a target the target name itself can be used as an option, i.e. `rbuild latexml --latexml=latexmlc ...`.
-Other options for `latexml` are `--profile=...`, `--expire=...`, `--port=...`, `--preload=...`, `--path=...` and `--pipe-worker-output`. 
+Other options for `latexml` are `--profile=...`, `--expire=...`, `--port=...`, `--preload=...`, `--path=...`, `--timeout=...`, and `--pipe-worker-output`. 
 
-`--pipe-worker-output` is also an option for `pdflatex`. In order to change the executable for `pdflatex` from `xelatex` (the default) to `pdflatex` write:
+`--timeout=...` and `--pipe-worker-output` are also options for `pdflatex`. In order to change the executable for `pdflatex` from `xelatex` (the default) to `pdflatex` write:
 
 ```
 mmt.jar rbuild --force pdflatex --pdflatex=pdflatex <files>
 ```
 
 An alternative way is to use environment variables. The above options have precedence, but 
-settings for `--preload=...` and `--path=...` simply accumulate. (There's no environment variable for the option `--pipe-worker-output`.)
+settings for `--preload=...` and `--path=...` simply accumulate. 
+
+There are no environment variable for the options `--timeout=...` (defaults to 300 seconds) and `--pipe-worker-output` (to show process output on stdout).
 
 The following environment variables can be set either in your shell or in your build.msl file using `envvar` in order to customize LaTeXML processing. For `envvar` the value of variables must be given within double quotes, i.e. `envvar LATEXMLEXPIRE "30"`. Use:
 
  - LATEXMLC to set the path to your LaTeXML client. The default is to use `/path/to/localmh/ext/perl5lib/bin/latexmlc`.
  - LATEXMLPROFILE to set the `--profile=` argument of LaTeXML. The default is `stex-smglom-module`.
- - LATEXMLEXPIRE to set the `--expire=` argument of LaTeXML. The default is `10`. Setting it to `-1` avoids the server `latexmls` that is expected to be in the PATH augmented by `/path/to/localmh/ext/perl5lib/bin`.
- - LATEXMLPORT to set the `--port=` argument of LaTeXML. The default is to use no port argument in order to use the default of LaTeXML (that is currently "3334").
- - LATEXMLPRELOADS to set a space separated list of additional `--preload=` arguments. The default is none.
- - LATEXMLPATHS to set a space separated list of additional `--path=` arguments. Despite this setting `/path/to/localmh/sty` is always passed as `--path=` argument.
+ - LATEXMLEXPIRE to set the `--expire=` argument of LaTeXML. The default is `600`. Setting it to `-1` avoids the server `latexmls` that is expected to be in the PATH augmented by `/path/to/localmh/ext/perl5lib/bin`.
+ - LATEXMLPORT to set the `--port=` argument of LaTeXML. The default is `3334`.
+ - LATEXMLPRELOADS to set a space-separated list of additional `--preload=` arguments. The default is none.
+ - LATEXMLPATHS to set a space-separated list of additional `--path=` arguments. Despite this setting `/path/to/localmh/sty` is always passed as `--path=` argument.
 
 When creating .pdf files the variable PDFLATEX may be used to set the pdflatex binary. By default `xelatex` from your PATH will be used.
 
