@@ -1,5 +1,5 @@
 The MMT `rbuild` action allows to pass options to the target implementation. For the executable of a target the target name itself can be used as an option, i.e. `rbuild latexml --latexml=latexmlc ...`.
-Other options for `latexml` are `--profile=...`, `--expire=...`, `--port=...`, `--preload=...`, `--path=...`, `--timeout=...`, and `--pipe-worker-output`. 
+Other options for `latexml` are `--latexmls=...`, `--profile=...`, `--expire=...`, `--port=...`, `--preload=...`, `--path=...`, `--timeout=...`, and `--pipe-worker-output`. 
 
 `--timeout=...` and `--pipe-worker-output` are also options for `pdflatex`. In order to change the executable for `pdflatex` from `xelatex` (the default) to `pdflatex` write:
 
@@ -15,9 +15,10 @@ There are no environment variable for the options `--timeout=...` (defaults to 3
 The following environment variables can be set either in your shell or in your build.msl file using `envvar` in order to customize LaTeXML processing. For `envvar` the value of variables must be given within double quotes, i.e. `envvar LATEXMLEXPIRE "30"`. Use:
 
  - LATEXMLC to set the path to your LaTeXML client. The default is to use `/path/to/localmh/ext/perl5lib/bin/latexmlc`.
+ - LATEXMLS to set the path to the LaTeXML server. The default is to use `/path/to/localmh/ext/perl5lib/bin/latexmls`.
  - LATEXMLPROFILE to set the `--profile=` argument of LaTeXML. The default is `stex-smglom-module`.
  - LATEXMLEXPIRE to set the `--expire=` argument of LaTeXML. The default is `600`. Setting it to `-1` avoids the server `latexmls` that is expected to be in the PATH augmented by `/path/to/localmh/ext/perl5lib/bin`.
- - LATEXMLPORT to set the `--port=` argument of LaTeXML. The default is `3334`.
+ - LATEXMLPORT to set the `--port=` argument of LaTeXML. The default is between `3334` and `4333` depending on the archive.
  - LATEXMLPRELOADS to set a space-separated list of additional `--preload=` arguments. The default is none.
  - LATEXMLPATHS to set a space-separated list of additional `--path=` arguments. Despite this setting `/path/to/localmh/sty` is always passed as `--path=` argument.
 
