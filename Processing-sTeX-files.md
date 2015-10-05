@@ -9,14 +9,14 @@ The LaTeXML software needed by MMT is expected to be in the folder `localmh/ext`
 The most convenient way to call MMT is using `rbuild` followed by a build target (like `latexml`) and a list of files or folders (relativ to your current directory).
 
 ```
-mmt.jar rbuild --force latexml MathHub/smglom/mv/source/a*.tex
+mmt.jar rbuild latexml --force MathHub/smglom/mv/source/a*.tex
 ```
 
 This automatically loads the necessary extensions and archives and also switches on some logging. Furthermore, `rbuild` supports compound (or meta) targets, namely plain targets separated by underscores that will be executed in succession. Running `latexml` followed by `stex-omdoc` will be done by `latexml_stex-omdoc`. (Any combination is possible.)
 
-Any target may be preceded by a modifier. Apart from `--force` also `--onChange`, `--onError` and `--clean` are supported. Omitting the modifier defaults to `--onChange`, i.e. files are only rebuild if they have changed on disk after an earlier build. (`--onError` rebuilds if the previous build failed with an error.)
+Any target may be followed by a modifier. Apart from `--force` also `--onChange`, `--onError` and `--clean` are supported. Omitting the modifier defaults to `--onChange`, i.e. files are only rebuild if they have changed on disk after an earlier build. (`--onError` rebuilds if the previous build failed with an error.)
 
-Options (starting with `--`) following the target are passed (unchecked) to the corresponding target implementation. The only supported option for `latexml` and `pdflatex` are currently `--piper-worker-output`.
+Further options (starting with `--`) are passed (unchecked) to the corresponding target implementation. An option for `latexml` and `pdflatex` is i.e. `--piper-worker-output`.
 
 The following text only describes the more complicated way to call MMT (without compound targets) and can be skipped on first reading.
 
