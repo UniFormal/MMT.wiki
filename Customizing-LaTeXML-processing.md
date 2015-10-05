@@ -4,7 +4,7 @@ Other options for `latexml` are `--latexmls=...`, `--profile=...`, `--expire=...
 `--timeout=...` and `--pipe-worker-output` are also options for `pdflatex`. In order to change the executable for `pdflatex` from `xelatex` (the default) to `pdflatex` write:
 
 ```
-mmt.jar rbuild --force pdflatex --pdflatex=pdflatex <files>
+mmt.jar rbuild pdflatex --force --pdflatex=pdflatex <files>
 ```
 
 An alternative way is to use environment variables. The above options have precedence, but 
