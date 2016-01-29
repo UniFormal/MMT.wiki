@@ -1,12 +1,14 @@
 The central MMT repository is https://svn.kwarc.info/repos/MMT. Therefore all changes you make must be eventually committed to this SVN repository. The easiest way to do this is simply using `svn`.
 
-This github repository is essentially a mirror of our SVN repository and you are supposed to never push directly to any of the branches `mirror-svn`, `gh-pages` and the current default branch named `stable`. (There is no branch `master`.)
+This github repository is essentially a mirror of our SVN repository and you are supposed to never push directly to any of the branches `mirror-svn`, `gh-pages` and the `master` default branch.
 
 The branch `mirror-svn` is automatically kept in-sync with our SVN repository via a post-commit hook. The number of commits in this branch is (supposed to be) the number of svn revisions. (If something goes wrong, it needs to be reset.)
 
-The branch `gh-pages` is supposed to provide stable jars and API documentation created by `(cd src; sbt deploy; sbt apidoc)` from a stable master branch. Note that `gh-pages` is our default branch and not `master`. 
+The branch `gh-pages` is supposed to provide stable jars and API documentation created by `(cd src; sbt deploy; sbt apidoc)` and a forced push) from the more stable master branch. 
 
-The master branch merely limbs behind the branch `mirror-svn`. The sources in this branch should always be compilable. From time to time the `master` branch can be advanced to `mirrors-svn` branch by:
+The master branch merely limbs behind the branch `mirror-svn`. The sources in this branch should always be compilable. If `mirror-svn` compiles then up-to-date binaries are forced pushed to the branch `svn-binaries`. Note that `mirror-svn` like the original svn repositories contains manually comitted jars (and API docs) that are supposed to be more stable but also may be outdated.
+
+From time to time the `master` branch can be advanced to `mirrors-svn` branch by:
 
 ```
 git fetch
