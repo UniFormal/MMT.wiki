@@ -33,4 +33,8 @@ You may inspect the build queue to see your submitted tasks meanwhile.
 By default `⟳` will do a "force build", but you may switch to a less severe build mode via the above pop-up button.
 Since you usually see only errors "force build" is almost identical to "build on error" (except for "info" and "warning" entries and directories).
 
+### Reloading ###
+
+Note, that reloading via "RELOAD" is different from the browser's reloading function. The former respects previously done selections and hidings whereas the latter resets the whole page with all selections and hidings cleared.
+
 
