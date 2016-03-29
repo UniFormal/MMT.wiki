@@ -69,6 +69,6 @@ mmtPullRebase.sh "$@"
 ```
 
 Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local branch is updated from github's `mirror-svn` that obtains your commits from SVN (and usually does not need to re-apply your identical local commits). Eventually your local branch should be up-to-date with the remote `mirror-svn` on github.
-In case of problems this can be done by `git reset --hard origin/mirror-svn`. 
+In case of problems this can be done by `git fetch` followed by `git reset --hard origin/mirror-svn`.
 
 I'm not sure if the final `mmtPullRebase.sh` always works out as expected. Sometimes `git stash clear` was necessary to avoid conflicts by merging local changes.
