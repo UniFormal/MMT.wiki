@@ -1,10 +1,10 @@
 The central MMT repository is https://svn.kwarc.info/repos/MMT. Therefore all changes you make must be eventually committed to this SVN repository. The easiest way to do this is simply using `svn`.
 
-This github repository is essentially a mirror of our SVN repository and you are supposed to never push directly to any of the branches `mirror-svn`, `gh-pages` and the `master` default branch.
+This github repository is essentially a mirror of our SVN repository and you are supposed to never push directly to any of the branches `mirror-svn` and the `master` default branch.
 
 The branch `mirror-svn` is automatically kept in-sync with our SVN repository via a post-commit hook. The number of commits in this branch is (supposed to be) the number of svn revisions. (If something goes wrong, it needs to be reset.)
 
-The branch `gh-pages` is supposed to provide stable jars and API documentation created by `(cd src; sbt deploy; sbt apidoc)` and a forced push) from the more stable master branch. 
+The branch `master-binaries` is supposed to provide stable jars and API documentation created by `(cd src; sbt deploy; sbt apidoc)` and a forced push) from the more stable master branch. 
 
 The master branch merely limbs behind the branch `mirror-svn`. The sources in this branch should always be compilable. If `mirror-svn` compiles then up-to-date binaries are forced pushed to the branch `svn-binaries`. Note that `mirror-svn` like the original svn repositories contains manually comitted jars (and API docs) that are supposed to be more stable but also may be outdated.
 
@@ -21,7 +21,7 @@ Check for travis build errors of `mirror-svn` and ensure that your local branche
 
 ### Development using git instead of svn
 
-You are free to create and work with (any amount) of other branches, but you are never supposed to push to the remote branch `mirror-svn`. You need to get your changes into the SVN repository via a git-svn-clone created by `git svn clone https://svn.kwarc.info/repos/MMT`. The first time this operation takes quite a while, but ones it is there, pulling in further changes is done using:
+You are free to create and work with (any amount) of other branches, but you are never supposed to push to the remote branch `mirror-svn` or `master`. You need to get your changes into the SVN repository via a git-svn-clone created by `git svn clone https://svn.kwarc.info/repos/MMT`. The first time this operation takes quite a while, but ones it is there, pulling in further changes is done using:
 
 ```
 git svn fetch
@@ -68,6 +68,7 @@ git svn dcommit
 mmtPullRebase.sh "$@"
 ```
 
-Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local branch is updated from github's `mirror-svn` that obtains your commits from SVN (and does not need to re-apply your identical local commits). Eventually your local branch should be up-to-date with the remote `mirror-svn` on github.
+Since `git svn dcommit` actually commits to SVN the final call of `mmtPullRebase.sh` ensures that your local branch is updated from github's `mirror-svn` that obtains your commits from SVN (and usually does not need to re-apply your identical local commits). Eventually your local branch should be up-to-date with the remote `mirror-svn` on github.
+In case of problems this can be done by `git reset --hard origin/mirror-svn`. 
 
-I'm not sure if this always works out as expected, but so far the above scripts worked for me. It may make sense to call `mmtPullRebase.sh` separately to resolve possible merge conflicts. Also `git stash clear` may be necessary sometimes.
+I'm not sure if the final `mmtPullRebase.sh` always works out as expected. Sometimes `git stash clear` was necessary to avoid conflicts by merging local changes.
