@@ -5,7 +5,7 @@ Initially you see a grouped table near the top and the main table for individual
 In the header row of the main table you can type in search strings for specific content in the corresponding column.
 While you type non-matching rows will disappear. By pressing "RELOAD" matching rows will be freshly fetched from the server. This might refill the table up to the maximum row count (that may be adjusted).
 
-Initially "maximal entries" of all entries are shown in main big table.
+Only "maximal entries" of all entries are shown in main big table.
 
 ### Selecting Entries ###
 
@@ -13,6 +13,8 @@ Entries of the big main table are not only selected by typing search strings int
 field of the corresponding column in the main table.
 
 You should be aware that the search strings of all columns will be matched in conjunction which might soon lead to no entries at all. If you are surprised to see no entries check all search fields (even for currently non-displayed columns) or clear all or some of them.
+
+Also note, that the group table changes if you type a search string into a column that is not grouped by.
  
 ### Grouping Entries ###
 
