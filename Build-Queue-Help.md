@@ -1,5 +1,7 @@
 ## Overview ##
 
+If MMT was started with a server (i.e. by command "server on 8080") the build queue can be observed on the page "http://localhost:8080/buildqueue.html". 
+
 The page starts with a box to control the refresh rate. Periodic refresh is needed to observe the changing queue state.
 It follows the actual build queue that should get empty after some time. The top entry (if any) should be the currently "running" job.
 
