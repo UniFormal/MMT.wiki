@@ -1,11 +1,15 @@
 ## Overview ##
 
+If MMT is started as a server (i.e. by the command "server on 8080") and the error manager extension is loaded (i.e. by "extension info.kwarc.mmt.api.archives.ErrorManager") the errors can be viewed on "http://localhost:8080/errorview.html".
+
 Initially you see a grouped table near the top and the main table for individual errors at the bottom.
 
 In the header row of the main table you can type in search strings for specific content in the corresponding column.
 While you type non-matching rows will disappear. By pressing "RELOAD" matching rows will be freshly fetched from the server. This might refill the table up to the maximum row count (that may be adjusted).
 
 Only "maximal entries" of all entries are shown in main big table.
+
+You may **sort the entries** of the main table by clicking on a column header text. Small triangles will indicate the sorting order.
 
 ### Selecting Entries ###
 
