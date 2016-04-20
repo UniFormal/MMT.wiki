@@ -2,8 +2,10 @@
 
 If MMT was started with a server (i.e. by command "server on 8080") the build queue can be observed on the page "http://localhost:8080/buildqueue.html". 
 
-The page starts with a box to control the refresh rate. Periodic refresh is needed to observe the changing queue state.
-It follows the actual build queue that should get empty after some time. The top entry (if any) should be the currently "running" job.
+The page starts with a box to control the refresh rate. Periodic refresh is needed to observe the changing queue state. Initially or after reloading the browser page the queue data is updated from the server every second.
+After every 20 refreshes the time between refreshes doubles to avoid too much traffic for the page when it is merely left open. Reload the page to get full speed again.
+
+Below the refresh box and the queue length follows the actual build queue that should get empty after some time. The top entry (if any) should be the currently "running" job. The queue length is at most a hundred or 50 for even longer queues. For such long queues the number of remaining queue elements is shown at the bottom of the queue.
 
 Below the build queue is a list of blocked jobs whose dependencies could not be found.
 These jobs are processed nevertheless after the actual build queue became empty. Usually
