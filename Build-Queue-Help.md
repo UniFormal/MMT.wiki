@@ -32,6 +32,12 @@ Finished entries have been processed via the queue. They are shown with their bu
 
 By clicking on "clear queue" all entries are removed. Only a running job cannot be stopped and must be cleared from the finished list by clicking "clear queue" again.
 
+### Pausing builds ###
+
+By clicking on "pause" the building is suspended. This allows to observe or fine tune the queued jobs before clicking on "continue" again.
+
 ### Rebuilding ###
 
-By selecting a target, an update level, an archive and clicking "make" new tasks for the whole archive can be submitted. The default update level is "build on change" so that only minimal work is done to make an archive up-to-date.
+By selecting a target, an update level, an archive and clicking "make" new tasks for the whole archive can be submitted. The default update level is "build on change" so that only minimal work is done to make an archive up-to-date. It is also possible to type in a particular file name, however, if this file name does not exist or is not applicable for a certain target, nothing will happen. Maybe "pause" building to see which tasks get queued.
+
+Note that if no archive is selected all archives will be made! It is also possible to clean archives, but this will not be noticeable until rebuilding again. After each "make" action the update level will switch back to "build on change" to avoid too many accidental changes. 
