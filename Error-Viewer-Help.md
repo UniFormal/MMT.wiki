@@ -27,7 +27,7 @@ By default entries are grouped by the content of their "short message". The swit
 ### Hiding Entries ###
 
 In order to reduce the amount of errors to deal with, the grouped table allows to hide certain entries by clicking on
-`↶`. The will create a new table with entries to be hidden. Any entry matching a hidden entry will no longer be counted inside the grouped table and the big main table. Buttons allow to clear all or the last hidden entries.
+`↶`. This will create a new table with entries to be hidden. Any entry matching a hidden entry will no longer be counted inside the grouped table and the big main table. Buttons allow to clear all or the last hidden entries.
 
 ### Building and Cleaning ###
 
