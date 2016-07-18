@@ -1,1 +1,3 @@
-Welcome to the MMT wiki which only contains partial documentation. The official documentation is at https://svn.kwarc.info/repos/MMT/doc/html/index.html
+This Wiki is not used.
+
+Documentation should be edited at [http://uniformal.github.io/doc/].
